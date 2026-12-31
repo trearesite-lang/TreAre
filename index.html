@@ -10,10 +10,17 @@
 <body>
 <main aria-label="Yellow leaf shape">
 <svg class="shape" viewBox="0 0 1200 1200" role="img" aria-label="A soft yellow rounded leaf shape with a short stem">
+  <defs>
+    <linearGradient id="stemBlend" x1="205" y1="345" x2="365" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffff00"/>
+      <stop offset="0.58" stop-color="#ffff3d"/>
+      <stop offset="1" stop-color="#ffff78"/>
+    </linearGradient>
+  </defs>
   <g transform="rotate(7 650 800)">
     <ellipse cx="650" cy="820" rx="385" ry="285" fill="#ffff78" stroke="#ffe0eb" stroke-width="5"/>
   </g>
-  <path d="M350 665 L205 345" fill="none" stroke="#ffff00" stroke-width="82" stroke-linecap="round"/>
+  <path d="M350 665 C315 585 260 465 205 345" fill="none" stroke="url(#stemBlend)" stroke-width="82" stroke-linecap="round"/>
 </svg>
 </main>
 </body>
