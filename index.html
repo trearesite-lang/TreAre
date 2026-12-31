@@ -1,1 +1,103 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff"><title>Leaf</title><link rel="stylesheet" href="styles.css"></head><body><main class="app"><header><a class="brand">leaf<span>.</span></a></header><section class="composer"><textarea id="thought" maxlength="1200" placeholder="What's on your mind?"></textarea><div class="composer-foot"><span id="count">0 / 1200</span><label class="attach" for="media">＋ Photo or video</label><input id="media" type="file" accept="image/*,video/*" hidden></div><div id="attachment" class="attachment" hidden></div><button id="generate" class="generate">Generate leaf ↗</button></section><section id="result" class="result" hidden><div class="result-head"><h2>Your leaf</h2><button id="reset" class="reset">New leaf</button></div><article class="leaf-wrap"><svg class="leaf-shape" viewBox="0 0 1200 1200" aria-hidden="true"><defs><linearGradient id="stemBlend" x1="205" y1="345" x2="365" y2="680" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffff00"/><stop offset=".58" stop-color="#ffff3d"/><stop offset="1" stop-color="#ffff78"/></linearGradient></defs><g transform="rotate(7 650 800)"><ellipse cx="650" cy="820" rx="385" ry="285" fill="#ffff78" stroke="#ffe0eb" stroke-width="5"/></g><path d="M350 665 C315 585 260 465 205 345" fill="none" stroke="url(#stemBlend)" stroke-width="82" stroke-linecap="round"/></svg><div class="leaf-content"><div class="identity"><div class="avatar" id="avatar">L</div><div class="identity-details"><div class="user-name" id="username">LeafUser</div><div class="country" id="country"></div></div><div class="joined" id="joined">just now</div></div><div class="thought-line"><span id="leaf-text"></span><button id="more" hidden>see more</button></div><div class="leaf-actions"><button id="like">♥ <small>0</small></button><button id="chat" aria-label="Chat">●</button><button id="save">save</button><button id="share">share</button></div></div><div id="leaf-media" class="leaf-media" hidden></div></article><button id="send" class="generate send">Send to tree ↗</button></section></main><div class="backdrop" id="account" hidden><form class="dialog" id="account-form"><button type="button" class="x" id="close">×</button><h2>Create account</h2><label>Email<input id="email" type="email" placeholder="Email" required></label><label>Password<input id="password" type="password" minlength="8" placeholder="Password (8+ characters)" required></label><button class="generate" type="submit">Continue</button><p class="hint">Prototype only — don't use a real password.</p></form></div><div class="backdrop" id="media-view" hidden><div class="media-dialog"><button class="x" id="media-close">×</button><div id="full-media"></div></div></div><div id="toast" class="toast"></div><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>TreAre</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <span class="brand">TreAre<span>.</span></span>
+    </header>
+
+    <section class="composer">
+      <textarea id="thought" maxlength="1200" placeholder="What's on your mind?"></textarea>
+      <div class="composer-foot">
+        <span id="count">0 / 1200</span>
+        <label class="attach" for="mediaInput">+ Photo or video</label>
+        <input id="mediaInput" type="file" accept="image/*,video/*" hidden>
+      </div>
+      <div id="attachment" class="attachment" hidden></div>
+      <button id="generateBtn" class="btn">Generate leaf</button>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <div class="result-head">
+        <h2>Your leaf</h2>
+        <button id="resetBtn" class="link-btn">New leaf</button>
+      </div>
+
+      <article class="leaf-wrap">
+        <svg class="leaf-shape" viewBox="0 0 720 720" aria-hidden="true">
+          <defs>
+            <linearGradient id="stemBlend" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffff00"/>
+              <stop offset="1" stop-color="#ffff78"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="400" cy="420" rx="290" ry="215" transform="rotate(7 400 420)"
+                   fill="#ffff78" stroke="#ffd6e4" stroke-width="4"/>
+          <path d="M215 395 C180 330 130 230 75 120" fill="none"
+                stroke="url(#stemBlend)" stroke-width="62" stroke-linecap="round"/>
+        </svg>
+
+        <div class="leaf-content">
+          <div class="identity">
+            <div class="avatar" id="avatar"></div>
+            <div class="identity-details">
+              <div class="user-name" id="username"></div>
+              <div class="country" id="country"></div>
+            </div>
+            <div class="joined" id="joined"></div>
+          </div>
+
+          <div class="thought">
+            <p id="leafText" class="clamp"></p>
+            <button id="moreBtn" class="link-btn more" hidden>see more</button>
+          </div>
+
+          <div class="actions">
+            <button id="likeBtn" class="like" aria-label="Like">♥ <span id="likeCount">0</span></button>
+            <button id="chatBtn" aria-label="Chat">💬</button>
+            <button id="saveBtn">save</button>
+            <button id="shareBtn">share</button>
+          </div>
+        </div>
+
+        <button id="leafMedia" class="leaf-media" aria-label="Open attachment" hidden></button>
+      </article>
+
+      <button id="sendBtn" class="btn">Send to tree</button>
+    </section>
+  </main>
+
+  <div class="backdrop" id="accountDialog" hidden>
+    <form class="dialog" id="accountForm">
+      <button type="button" class="x" id="closeAccount" aria-label="Close">×</button>
+      <h2>Create account</h2>
+      <label>Email
+        <input id="email" type="email" placeholder="Email" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" minlength="8" placeholder="Password (8+ characters)" required>
+      </label>
+      <button class="btn" type="submit">Continue</button>
+      <p class="hint">Prototype only. Your details are not saved yet.</p>
+    </form>
+  </div>
+
+  <div class="backdrop" id="mediaDialog" hidden>
+    <div class="media-dialog">
+      <button class="x" id="closeMedia" aria-label="Close">×</button>
+      <div id="fullMedia"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
